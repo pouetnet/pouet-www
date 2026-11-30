@@ -240,8 +240,10 @@ class PouetBoxIndexLatestOneliner extends PouetBoxCachable
 
             echo "    <input type='hidden' name='type' value='oneliner'>\n";
 
-            // the default nonsense is a placeholder, not a value, so it can't be reposted by just clicking submit
-            echo "    <input type='text' name='message' placeholder='" . _html($funnytext) . "' id='onelinermsg' maxlength='300' required>\n";
+            // the default nonsense is a placeholder, not a value, so it can't be reposted by just clicking submit;
+            // the title shows it in full on hover when it's too long for the input
+            $placeholder = _html($funnytext);
+            echo "    <input type='text' name='message' placeholder='" . $placeholder . "' title='" . $placeholder . "' id='onelinermsg' maxlength='300' required>\n";
             echo "    <input type='submit' value='Submit'>\n";
             echo "   </form>\n";
             echo "  </div>\n";
