@@ -146,6 +146,18 @@ function dateDiffReadableDays($a, $b)
     return secToReadable($a - $b, true);
 }
 
+// "3y ago", "5mo ago", "12d ago", "4h ago", "10min ago" or "just now": the largest unit only
+function timeAgoShort($date)
+{
+    $diff = (new DateTimeImmutable($date))->diff(new DateTimeImmutable());
+    foreach (["y" => "y", "m" => "mo", "d" => "d", "h" => "h", "i" => "min"] as $field => $unit) {
+        if ($diff->$field) {
+            return $diff->$field . $unit . " ago";
+        }
+    }
+    return "just now";
+}
+
 function cdcstack($n)
 { // by ryg
     if (!$n) {
