@@ -123,8 +123,9 @@ class PouetBoxIndexLatestOneliner extends PouetBoxCachable
     </script>
     <?php
     }
-    // The input's default nonsense: a random past oneliner, the same for everyone during
-    // a given hour and picked again when the hour changes.
+    // The input's default nonsense: a random past oneliner (a row with its message,
+    // addedDate and author nickname), the same for everyone during a given hour and
+    // picked again when the hour changes.
     private function GetRandomPastOneliner()
     {
         global $ephemeralStorage;
@@ -148,9 +149,20 @@ class PouetBoxIndexLatestOneliner extends PouetBoxCachable
         return $line;
     }
 
+    // v2: the cached value is a row, it used to be the message alone
     private static function DefaultOnelinerCacheKey()
     {
-        return "oneliner-default:" . date("YmdH");
+        return "oneliner-default-v2:" . date("YmdH");
+    }
+
+    // The default oneliner as the input shows it, quoted with its author and its age:
+    // "PANTS OFF!" — Gargaj, 3y ago
+    public static function DefaultOnelinerPlaceholder($line)
+    {
+        if (!$line->nickname || !$line->addedDate) {
+            return $line->message;
+        }
+        return "\"" . $line->message . "\" — " . $line->nickname . ", " . timeAgoShort($line->addedDate);
     }
 
     // Picks a random line from the whole oneliner history.
@@ -158,7 +170,11 @@ class PouetBoxIndexLatestOneliner extends PouetBoxCachable
     // instead of ORDER BY RAND(), which would sort the whole table.
     private static function PickRandomPastOneliner()
     {
-        $fallback = "404: oneliner not found. the scene is dead.";
+        $fallback = (object) [
+            "message" => "404: oneliner not found. the scene is dead.",
+            "addedDate" => null,
+            "nickname" => null,
+        ];
 
         $bounds = SQLLib::SelectRow("SELECT MIN(id) AS lo, MAX(id) AS hi FROM oneliner");
         if (!$bounds || $bounds->lo === null) {
@@ -168,7 +184,7 @@ class PouetBoxIndexLatestOneliner extends PouetBoxCachable
         $pivot = random_int((int) $bounds->lo, (int) $bounds->hi);
         foreach ([$pivot, 0] as $from) {
             $r = SQLLib::SelectRow(sprintf_esc(
-                "SELECT oneliner.message FROM oneliner"
+                "SELECT oneliner.message, oneliner.addedDate, users.nickname FROM oneliner"
                 . " JOIN users ON users.id = oneliner.who"
                 . " WHERE oneliner.id >= %d"
                 . " AND users.level <> 'banned' AND users.permissionPostOneliner <> 0"
@@ -178,7 +194,7 @@ class PouetBoxIndexLatestOneliner extends PouetBoxCachable
                 $from,
             ));
             if ($r) {
-                return $r->message;
+                return $r;
             }
         }
         return $fallback;
@@ -213,7 +229,7 @@ class PouetBoxIndexLatestOneliner extends PouetBoxCachable
             //$funnytext = "next meme please";
             //$funnytext = "Okay? Yes!";
             //$funnytext = "and this will affect the Demoscene.";
-            $funnytext = $this->GetRandomPastOneliner();
+            $funnytext = self::DefaultOnelinerPlaceholder($this->GetRandomPastOneliner());
 
             echo "  <div class='foot loggedin'>\n";
             echo "   <span><a href='oneliner.php'>more</a>...</span>\n";
