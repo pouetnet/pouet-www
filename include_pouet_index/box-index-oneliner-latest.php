@@ -224,19 +224,13 @@ class PouetBoxIndexLatestOneliner extends PouetBoxCachable
 
             echo "    <input type='hidden' name='type' value='oneliner'>\n";
 
-            // we dont use placeholder="" because we want people to be able to post the default nonsense
-            echo "    <input type='text' name='message' value='" . _html($funnytext) . "' id='onelinermsg' maxlength='300'>\n";
+            // the default nonsense is a placeholder, not a value, so it can't be reposted by just clicking submit
+            echo "    <input type='text' name='message' placeholder='" . _html($funnytext) . "' id='onelinermsg' maxlength='300' required>\n";
             echo "    <input type='submit' value='Submit'>\n";
             echo "   </form>\n";
             echo "  </div>\n";
             ?>
 <script>
-var onelinerClicked = false;
-$("onelinermsg").observe("focus",function(){
-  if (!onelinerClicked)
-    $("onelinermsg").value = "";
-  onelinerClicked = true;
-});
 $("frmIndexOneliner").observe("submit",function(ev){
   if ($("onelinermsg").value.indexOf("[url")!=-1) {
     alert("BBCode doesn't work in the oneliner!");
