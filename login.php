@@ -14,7 +14,13 @@ start_session();
 
 //$csrf = new CSRFProtect();
 if (@$_GET["error"]) {
-    redirect("error.php?e=" . rawurlencode($_GET["error_description"]));
+    // SceneID sends errors back here, but anyone can make a link with these
+    // parameters too: error_description is free text, so it isn't shown. The
+    // error code is, when it's one of the standard OAuth ones (RFC 6749,
+    // section 4.1.2.1)
+    $oauthErrors = ["invalid_request", "unauthorized_client", "access_denied", "unsupported_response_type", "invalid_scope", "server_error", "temporarily_unavailable"];
+    $code = in_array($_GET["error"], $oauthErrors, true) ? " (" . $_GET["error"] . ")" : "";
+    redirect_error("SceneID couldn't log you in" . $code . ".");
 }
 
 if (!@$_GET["code"]) {
@@ -41,7 +47,7 @@ try {
     $SceneIDuser = $sceneID->Me();
 
     if (!@$SceneIDuser["success"] || !@$SceneIDuser["user"]["id"]) {
-        redirect("error.php?e=" . rawurlencode("User not found."));
+        redirect_error("User not found.");
     }
 
     $user = PouetUser::Spawn((int) $SceneIDuser["user"]["id"]);
@@ -64,7 +70,7 @@ try {
     }
 
     if ($user->IsBanned()) {
-        redirect("error.php?e=" . rawurlencode("We dun like yer type 'round these parts."));
+        redirect_error("We dun like yer type 'round these parts.");
     }
 
     $email = trim((string) @$SceneIDuser["user"]["email"]);
@@ -115,7 +121,7 @@ try {
     if (get_login_id()) {
         redirect(basename($returnURL ? $returnURL : "index.php"));
     }
-    redirect("error.php?e=" . rawurlencode($e->GetMessage()));
+    redirect_error($e->GetMessage());
 } catch (SceneID3Exception $e) {
-    redirect("error.php?e=" . rawurlencode($e->GetMessage()));
+    redirect_error($e->GetMessage());
 }
