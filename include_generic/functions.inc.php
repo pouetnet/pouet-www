@@ -659,6 +659,15 @@ function start_session()
     }
 }
 
+// Shows $message on error.php. It goes there in the session, not in the URL,
+// so a link can't make a pouet.net page say whatever its author wants
+function redirect_error($message)
+{
+    start_session();
+    $_SESSION["errorMessage"] = $message;
+    redirect("error.php");
+}
+
 function get_login_id()
 {
     return @$_SESSION["user"] ? $_SESSION["user"]->id : 0;
