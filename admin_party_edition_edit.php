@@ -42,6 +42,11 @@ class PouetBoxAdminEditPartyEdition extends PouetBoxSubmitPartyEdition
         if ($sql["download"] && !filter_var($sql["download"], FILTER_VALIDATE_URL)) {
             return ["invalid download URL"];
         }
+        // FILTER_VALIDATE_URL takes any scheme, javascript: included, and the
+        // link ends up in an href on the party and party list pages
+        if ($sql["download"] && !in_array(strtolower((string) parse_url($sql["download"], PHP_URL_SCHEME)), ["http", "https", "ftp"], true)) {
+            return ["only http/https and ftp links, please"];
+        }
         if ($sql["artcity"] && !filter_var($sql["artcity"], FILTER_VALIDATE_URL)) {
             return ["invalid artcity URL"];
         }
