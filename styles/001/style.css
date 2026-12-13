@@ -238,7 +238,13 @@ nav li a {
   display: block;
 }
 
-.pouettbl h2 {
+/* box header bars */
+.pouettbl h2,
+.pouetbox_newsbox h3,
+.letterselect,
+#pouetbox_boardmain #boardname,
+#pouetbox_listsmain #listsname,
+body>.customizerBox.floaty h2 {
   background: #224488;
   color: #ffffff;
   padding: 3px;
@@ -246,6 +252,13 @@ nav li a {
   margin: 1px;
   text-align: left;
   font-size: 100%;
+}
+
+.letterselect,
+#pouetbox_boardmain #boardname,
+#pouetbox_listsmain #listsname {
+  text-align: center;
+  font-weight: bold;
 }
 
 .boxtable {
@@ -328,7 +341,8 @@ th .sucks {
   padding: 2px;
 }
 
-.pouettbl .content {
+.pouettbl .content,
+body>.customizerBox.floaty .content {
   background: #446688;
   color: #ffffff;
   border: 1px solid black;
@@ -386,51 +400,39 @@ td.date {
   vertical-align: middle;
 }
 
-#pouetbox_latestoneliner h2 {
+/* box titles with a 16px icon on their left */
+#pouetbox_latestoneliner h2,
+#pouetbox_search h2,
+#pouetbox_feedpoundsoff h2,
+#pouetbox_feedpouettwitter h2,
+#pouetbox_feedwanted h2,
+#pouetbox_stats th.header,
+#pouetbox_cdc h2,
+#pouetbox_upcomingparties h2,
+.pouetbox_newsbox h3,
+#pouetbox_fixmewarning h2 {
   padding-left: 22px;
   padding-bottom: 2px;
-  background: #224488 url("gfx/titles/talk.svg") top left no-repeat;
-  background-position: 2px 2px;
+  background: #224488 2px 2px no-repeat;
 }
 
-#pouetbox_search h2 {
-  padding-left: 22px;
-  padding-bottom: 2px;
-  background: #224488 url("gfx/titles/search.svg") top left no-repeat;
-  background-position: 2px 2px;
-}
-
-#pouetbox_feedpoundsoff h2 {
-  padding-left: 22px;
-  padding-bottom: 2px;
-  background: #224488 url("gfx/titles/poundsoff.gif") top left no-repeat;
-  background-position: 2px 2px;
-}
-
-#pouetbox_feedpouettwitter h2 {
-  padding-left: 22px;
-  padding-bottom: 2px;
-  background: #224488 url("gfx/titles/twitter.png") top left no-repeat;
-  background-position: 2px 2px;
-}
-
-#pouetbox_feedwanted h2 {
-  padding-left: 22px;
-  padding-bottom: 2px;
-  background: #224488 url("gfx/titles/wanted.png") top left no-repeat;
-  background-position: 2px 2px;
-}
+#pouetbox_latestoneliner h2 { background-image: url("gfx/titles/talk.svg"); }
+#pouetbox_search h2 { background-image: url("gfx/titles/search.svg"); }
+#pouetbox_feedpoundsoff h2 { background-image: url("gfx/titles/poundsoff.gif"); }
+#pouetbox_feedpouettwitter h2 { background-image: url("gfx/titles/twitter.png"); }
+#pouetbox_feedwanted h2 { background-image: url("gfx/titles/wanted.png"); }
+#pouetbox_cdc h2 { background-image: url("gfx/titles/coupdecoeur.svg"); }
+#pouetbox_upcomingparties h2 { background-image: url("gfx/titles/dpnet.gif"); }
+.pouetbox_newsbox h3 { background-image: url("gfx/titles/bitfellas.svg"); }
 
 #pouetbox_stats {
   width: 100%;
 }
 
 #pouetbox_stats th.header {
-  padding: 0px;
-  padding-left: 22px;
-  padding-bottom: 2px;
-  background: #224488 url("gfx/titles/stats.svg") top left no-repeat;
-  background-position: 2px 2px;
+  padding-top: 0px;
+  padding-right: 0px;
+  background-image: url("gfx/titles/stats.svg");
   text-align: left;
 }
 
@@ -438,34 +440,8 @@ td.date {
   text-align: right;
 }
 
-#pouetbox_cdc h2 {
-  padding-left: 22px;
-  padding-bottom: 2px;
-  background: #224488 url("gfx/titles/coupdecoeur.svg") top left no-repeat;
-  background-position: 2px 2px;
-}
-
-#pouetbox_upcomingparties h2 {
-  padding-left: 22px;
-  padding-bottom: 2px;
-  background: #224488 url("gfx/titles/dpnet.gif") top left no-repeat;
-  background-position: 2px 2px;
-}
-
 #pouetbox_login .achievements {
   background: #886644;
-}
-
-.pouetbox_newsbox h3 {
-  padding: 3px;
-  border: 0px;
-  margin: 1px;
-  padding-left: 22px;
-  padding-bottom: 2px;
-  background: #224488 url("gfx/titles/bitfellas.svg") top left no-repeat;
-  background-position: 3px 3px;
-  color: #ffffff;
-  font-size: 100%;
 }
 
 .pouetbox_newsbox .foot {
@@ -1433,17 +1409,6 @@ img.avatar {
   list-style: none;
 }
 
-.letterselect {
-  text-align: center;
-  background: #224488;
-  color: #ffffff;
-  padding: 3px;
-  border: 0px;
-  margin: 1px;
-  font-size: 100%;
-  font-weight: bold;
-}
-
 #pouetbox_grouplist td {
   vertical-align: top;
 }
@@ -2055,16 +2020,6 @@ input.autocompleteSearch {
   width: 500px;
 }
 
-#pouetbox_boardmain #boardname, #pouetbox_listsmain #listsname {
-  background: #224488;
-  color: #ffffff;
-  padding: 3px;
-  border: 0px;
-  margin: 1px;
-  text-align: center;
-  font-weight: bold;
-}
-
 #pouetbox_boardmain #body {
   display: table;
   border-collapse: separate;
@@ -2272,10 +2227,8 @@ input.autocompleteSearch {
 }
 
 #pouetbox_fixmewarning h2 {
-  padding-left: 22px;
-  padding-bottom: 2px;
-  background: #883022 url("gfx/icon_youtube.png") top left no-repeat;
-  background-position: 2px 2px;
+  background-color: #883022;
+  background-image: url("gfx/icon_youtube.png");
 }
 
 #pouetbox_admin ul {
@@ -2301,25 +2254,6 @@ input.autocompleteSearch {
 body>.customizerBox.floaty {
   position: absolute;
   opacity: 0.75;
-}
-
-body>.customizerBox.floaty h2 {
-  background: #224488;
-  color: #ffffff;
-  padding: 3px;
-  border: 0px;
-  margin: 1px;
-  text-align: left;
-  font-size: 100%;
-}
-
-body>.customizerBox.floaty .content {
-  background: none repeat scroll 0 0 #446688;
-  border: 0 none;
-  color: #ffffff;
-  margin: 1px;
-  padding: 2px;
-  vertical-align: middle;
 }
 
 #pouetbox_customizer .column .placeholder {
