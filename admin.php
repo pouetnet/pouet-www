@@ -64,6 +64,7 @@ class PouetBoxAdmin extends PouetBox
             echo "</li>\n";
         }
         echo "  <li><a href='admin_modification_requests.php'>process modification requests</a></li>";
+        echo "  <li><a href='admin_staff.php'>list the gloperators, moderators and administrators</a></li>";
         if ($currentUser->IsModerator()) {
             echo "  <li><a href='admin_compotypes_edit.php'>edit compo types</a></li>";
             echo "  <li><a href='admin_faq.php'>edit faq items</a></li>";
