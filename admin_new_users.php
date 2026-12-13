@@ -28,21 +28,11 @@ class PouetBoxAdminNewUsers extends PouetBox
         $this->title = "the latest " . self::LIMIT . " sign-ups";
     }
 
-    // The IPv4 /24 an address is in, as the start of the address:
-    // "83.135.8.221" gives "83.135.8.". Null for anything else: the site has
-    // no AAAA record, so nobody reaches it over IPv6
-    public static function GetNetwork($ip)
-    {
-        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
-            return null;
-        }
-        return substr($ip, 0, strrpos($ip, ".") + 1);
-    }
-
     public function LoadFromDB()
     {
         $s = new BM_Query("users");
-        $s->AddExtendedFields();
+        $s->AddField("users.lastip");
+        $s->AddField("users.lasthost");
         $s->AddOrder("users.registerDate DESC");
         $s->SetLimit(self::LIMIT);
         $this->users = $s->perform();
@@ -51,13 +41,13 @@ class PouetBoxAdminNewUsers extends PouetBox
         }
 
         // A few hundred accounts at most: cheaper to group them here than
-        // to search them once for each new account
+        // to search them once for each new account. Most recently seen first
         $s = new BM_Query("users");
-        $s->AddExtendedFields();
+        $s->AddField("users.lastip");
         $s->AddWhere("users.level = 'banned'");
         $s->AddOrder("users.lastLogin DESC");
         foreach ($s->perform() as $banned) {
-            $network = self::GetNetwork($banned->lastip);
+            $network = PouetUser::GetNetwork($banned->lastip);
             if ($network) {
                 $this->bannedByNetwork[$network][] = $banned;
             }
@@ -80,8 +70,8 @@ class PouetBoxAdminNewUsers extends PouetBox
             }
         }
 
-        // The email comes from SceneID at each login, so a new account always
-        // has one unless SceneID didn't give any
+        // login.php stores the email SceneID gives at each login, so a new
+        // account only has none if SceneID gave none, or one that isn't valid
         foreach (SQLLib::SelectRows(sprintf("SELECT id FROM users WHERE id IN (%s) AND email IS NULL", $in)) as $row) {
             $this->noEmail[$row->id] = true;
         }
@@ -93,26 +83,38 @@ class PouetBoxAdminNewUsers extends PouetBox
         $flags = [];
 
         $banned = [];
-        foreach ((array) @$this->bannedByNetwork[self::GetNetwork($user->lastip)] as $other) {
+        foreach ((array) @$this->bannedByNetwork[PouetUser::GetNetwork($user->lastip)] as $other) {
             if ($other->id != $user->id) {
                 $banned[] = $other;
             }
         }
         if ($banned) {
             $names = [];
+            // Every banned account counts here, however old, while the hold
+            // at sign-up only counts the ones seen within the past year: the
+            // date tells an old match from a fresh one
             foreach (array_slice($banned, 0, self::MAX_BANNED_SHOWN) as $other) {
-                $names[] = $other->PrintLinkedName();
+                $seen = $other->lastLogin ? " (last seen " . _html(substr($other->lastLogin, 0, 10)) . ")" : "";
+                $names[] = $other->PrintLinkedName() . $seen;
             }
             $more = count($banned) - count($names);
             $flags[] = "same network as banned " . implode(", ", $names) . ($more > 0 ? " and " . $more . " more" : "");
         }
 
         if (@$this->noEmail[$user->id]) {
-            $flags[] = "no email from SceneID";
+            $flags[] = "no usable email from SceneID";
         }
 
-        if (!$user->IsBanned() && !($user->CanPostInBBS() && $user->CanOpenNewBBSTopic() && $user->CanPostInOneliner() && $user->CanPostInProdComments() && $user->CanSubmitItems())) {
-            $flags[] = "posting rights switched off";
+        // Held at sign-up (PouetUser::Create), or restricted by a moderator
+        if ($user->IsWaitingForApproval()) {
+            $flags[] = "waiting for approval";
+        } elseif (!$user->IsBanned()) {
+            foreach (PouetUser::POSTING_PERMISSIONS as $permission) {
+                if ($user->$permission == 0) {
+                    $flags[] = "some posting rights switched off";
+                    break;
+                }
+            }
         }
 
         return $flags;
