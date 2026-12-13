@@ -1127,6 +1127,7 @@ CREATE TABLE `users` (
   `permissionOpenBBS` tinyint(4) NOT NULL DEFAULT 1,
   `permissionPostBBS` tinyint(4) NOT NULL DEFAULT 1,
   `permissionPostOneliner` tinyint(4) NOT NULL DEFAULT 1,
+  `permissionPostComments` tinyint(4) NOT NULL DEFAULT 1,
   `ojuice` int(10) unsigned DEFAULT 0,
   `slengpung` int(10) unsigned DEFAULT 0,
   `csdb` int(10) unsigned NOT NULL DEFAULT 0,

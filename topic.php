@@ -188,6 +188,11 @@ document.observe("dom:loaded",function(){
             $msg->title = "thread closed";
             $msg->message = "this thread now officially wants YOU to go make a demo about it instead. please comply.";
             $msg->Render();
+        } elseif ($currentUser && $currentUser->IsWaitingForApproval()) {
+            $msg = new PouetBoxModalMessage(true);
+            $msg->title = "not yet";
+            $msg->message = "you can post here once a moderator has approved your account.";
+            $msg->Render();
         } elseif ($currentUser && !$currentUser->CanPostInBBS()) {
             $msg = new PouetBoxModalMessage(true);
             $msg->title = "no you can't";
