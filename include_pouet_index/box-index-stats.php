@@ -38,13 +38,17 @@ class PouetBoxIndexStats extends PouetBoxCachable
 
     public function RenderTitle()
     {
-        echo " <h2>" . $this->title . " <span class='period'>-24h</span></h2>\n";
+        // the title is the table's first row (see RenderBody), so that "-24h" sits in the cell above the numbers
     }
 
     public function RenderBody()
     {
         echo "<table class='boxtable'>\n";
         $n = 0;
+        echo "<tr>\n";
+        echo "  <th class='header'>" . $this->title . "</th>\n";
+        echo "  <th class='right'>-24h</th>\n";
+        echo "</tr>\n";
         foreach ($this->fields as $k => $v) {
             echo "<tr>\n";
             echo "  <td class='r" . (($n++ & 1) + 1) . "'>" . $this->data[$v . "_all"] . " <a href='" . $this->links[$k] . "'>" . $v . "</a></td>\n";

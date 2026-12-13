@@ -406,7 +406,7 @@ td.date {
 #pouetbox_feedpoundsoff h2,
 #pouetbox_feedpouettwitter h2,
 #pouetbox_feedwanted h2,
-#pouetbox_stats h2,
+#pouetbox_stats th.header,
 #pouetbox_cdc h2,
 #pouetbox_upcomingparties h2,
 .pouetbox_newsbox h3,
@@ -421,13 +421,24 @@ td.date {
 #pouetbox_feedpoundsoff h2 { background-image: url("gfx/titles/poundsoff.gif"); }
 #pouetbox_feedpouettwitter h2 { background-image: url("gfx/titles/twitter.png"); }
 #pouetbox_feedwanted h2 { background-image: url("gfx/titles/wanted.png"); }
-#pouetbox_stats h2 { background-image: url("gfx/titles/stats.svg"); }
 #pouetbox_cdc h2 { background-image: url("gfx/titles/coupdecoeur.svg"); }
 #pouetbox_upcomingparties h2 { background-image: url("gfx/titles/dpnet.gif"); }
 .pouetbox_newsbox h3 { background-image: url("gfx/titles/bitfellas.svg"); }
 
-#pouetbox_stats h2 .period {
-  float: right;
+/* the stats table's first row is its title, so it is not tucked under an h2 like other box tables */
+#pouetbox_stats .boxtable {
+  margin-top: 0px;
+}
+
+#pouetbox_stats th.header {
+  padding-top: 0px;
+  padding-right: 0px;
+  background-image: url("gfx/titles/stats.svg");
+  text-align: left;
+}
+
+#pouetbox_stats td:nth-child(2), #pouetbox_stats th:nth-child(2) {
+  text-align: right;
 }
 
 #pouetbox_login .achievements {
@@ -440,7 +451,6 @@ td.date {
 
 #pouetbox_stats .stat {
   text-align: right;
-  white-space: nowrap;
 }
 
 .content li {

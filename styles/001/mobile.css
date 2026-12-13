@@ -104,7 +104,7 @@ footer ul li.forceDesktop {
 #pouetbox_faq pre {
   white-space: pre-wrap;
 }
-.pouettbl h2, .pouettbl h3 {
+.pouettbl h2, .pouettbl h3, #pouetbox_stats th {
   background-image: none !important;
   padding: 8px !important;
 }
