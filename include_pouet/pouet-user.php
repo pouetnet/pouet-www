@@ -289,10 +289,11 @@ class PouetUser extends BM_Class
         unset($array["lasthost"]);
         unset($array["sceneIDLastRefresh"]);
         unset($array["sceneIDData"]);
-        unset($array["permissionSubmitItems"]);
-        unset($array["permissionPostBBS"]);
-        unset($array["permissionPostOneliner"]);
-        unset($array["permissionPostComments"]);
+        // api.pouet.net and the data dumps publish this: a 0 would point at
+        // the accounts held at sign-up, and at whoever a moderator restricted
+        foreach (self::POSTING_PERMISSIONS as $permission) {
+            unset($array[$permission]);
+        }
         return $array;
     }
 };
