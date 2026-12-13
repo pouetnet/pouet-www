@@ -1004,19 +1004,19 @@ img.avatar {
 }
 
 #pouetbox_prodcomments .comment.author:target .content {
-  border: 3px solid #E8D1FF;
+  border: 3px solid #AA88CC;
 }
 
 #pouetbox_prodcomments .comment.author .content {
-  background: #5c5288;
+  background: #664488;
 }
 
 #pouetbox_prodcomments .comment.author .foot {
-  background: #7a76a8;
+  background: #8866AA;
 }
 
 #pouetbox_prodcomments .comment.author a {
-  color: #d0bbe4;
+  color: #CF9FFF;
 }
 
 #pouetbox_prodcomments .comment.author .bbs_quote blockquote, #pouetbox_prodcomments .comment.author .bbs_code code {
