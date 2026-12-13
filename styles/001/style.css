@@ -59,6 +59,10 @@ input {
   padding: 2px;
 }
 
+input[type="radio"], input[type="checkbox"] {
+  vertical-align: middle;
+}
+
 input[type="submit"][value="Submit"], input[type="submit"][value="submit"] {
   background: url("gfx/submit.gif") top left no-repeat;
   width: 45px;
@@ -1415,10 +1419,6 @@ img.avatar {
   height: 16px;
 }
 
-#pouetbox_prodpost #prodvote input {
-  vertical-align: middle;
-}
-
 #pouetbox_prodpost #prodvote label#ratingrulez {
   background: url("gfx/rulez.svg") top left no-repeat;
 }
@@ -1741,7 +1741,6 @@ tr.sortable th .sort_thumbup.selected, tr.sortable th .sort_thumbpig.selected, t
 
 .formifier .row>input[type="checkbox"] {
   width: auto;
-  vertical-align: middle;
 }
 
 .formifier .row>input[type="url"], input[type="url"] {
