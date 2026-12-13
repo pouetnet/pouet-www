@@ -27,6 +27,7 @@ class PouetBoxAdminEditUser extends PouetBox
 
         $this->uniqueID = "pouetbox_adminedituser";
         $this->title = "edit this user: <a href='user.php?who=" . $this->user->id . "'>" . _html($this->user->nickname) . "</a>";
+        $this->title .= sprintf(" [<a href='gloperator_log.php?which=%d&amp;what=user'>glöplog</a>]", $this->user->id);
         $this->sceneID = $this->user->GetSceneIDData(false);
         $this->formifier = new Formifier();
         $this->fields = [];
@@ -35,11 +36,36 @@ class PouetBoxAdminEditUser extends PouetBox
         $this->levels = enum2array($row->Type);
 
     }
-    public function Commit($data)
+    // The levels the logged-in user may give this user; none means they may
+    // not change this user at all. Administrators can set any level.
+    // Moderators can ban and unban regular users, and nothing else: they
+    // can't change a staff account or promote anyone
+    public function GetAllowedLevels()
     {
         global $currentUser;
+        if (!$currentUser || !$this->user) {
+            return [];
+        }
+        if ($currentUser->IsAdministrator()) {
+            return $this->levels;
+        }
+        $moderatorLevels = ["user", "banned"];
+        if ($currentUser->IsModerator() && in_array($this->user->level, $moderatorLevels, true)) {
+            return $moderatorLevels;
+        }
+        return [];
+    }
+    public function Validate($data)
+    {
+        if (!$this->GetAllowedLevels()) {
+            return ["not allowed lol !"];
+        }
+        return [];
+    }
+    public function Commit($data)
+    {
         $a = [];
-        if ($currentUser->IsAdministrator() && array_search($data["level"], $this->levels) !== false) {
+        if (in_array(@$data["level"], $this->GetAllowedLevels(), true)) {
             $a["level"] = $data["level"];
         }
         $a["permissionSubmitItems"] = (int) ($data["permissionSubmitItems"] == "on");
@@ -47,10 +73,23 @@ class PouetBoxAdminEditUser extends PouetBox
         $a["permissionPostBBS"] = (int) ($data["permissionPostBBS"] == "on");
         $a["permissionPostOneliner"] = (int) ($data["permissionPostOneliner"] == "on");
         SQLLib::UpdateRow("users", $a, "id=" . (int) $this->user->id);
+
+        // The users table doesn't say when someone was banned or by whom:
+        // the log does
+        $stateChange = [];
+        foreach ($a as $k => $v) {
+            if ($this->user->$k == $v) {
+                continue;
+            }
+            $stateChange[$k] = ["old" => $this->user->$k, "new" => $v];
+        }
+        if ($stateChange) {
+            gloperator_log("user", $this->user->id, "user_edit", $stateChange);
+        }
     }
     public function LoadFromDB()
     {
-        global $currentUser;
+        $allowedLevels = $this->GetAllowedLevels();
         $this->fields = [
             "lastLogin" => [
                 "name" => "last logged in",
@@ -66,7 +105,7 @@ class PouetBoxAdminEditUser extends PouetBox
                 "name" => "level",
                 "type" => "select",
                 "value" => $this->user->level,
-                "fields" => $this->levels,
+                "fields" => $allowedLevels,
             ],
             "permissionSubmitItems" => [
                 "name" => "allow user to add items",
@@ -89,7 +128,7 @@ class PouetBoxAdminEditUser extends PouetBox
                 "value" => $this->user->permissionPostOneliner,
             ],
         ];
-        if ($currentUser && !$currentUser->IsAdministrator()) {
+        if (!$allowedLevels) {
             $this->fields["level"]["type"] = "static";
         }
     }
@@ -112,7 +151,7 @@ class PouetBoxAdminEditUser extends PouetBox
         $this->formifier->RenderForm($this->fields);
         echo "  </div>\n";
 
-        if ($currentUser->IsAdministrator()) {
+        if ($this->GetAllowedLevels()) {
             echo "  <div class='foot'><input type='submit' value='Submit'></div>";
         }
         echo "</div>\n";
@@ -207,7 +246,8 @@ if (is_numeric(@$_GET["who"])) {
     $form->Add("userIP", new PouetBoxAdminUserIPs($_GET["ip"]));
 }
 
-if ($currentUser && $currentUser->IsAdministrator()) {
+// Moderators can submit too: Validate() and Commit() limit what they change
+if ($currentUser && $currentUser->IsModerator()) {
     $form->Process();
 }
 

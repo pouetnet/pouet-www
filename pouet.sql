@@ -512,7 +512,7 @@ CREATE TABLE `gloperator_log` (
   `gloperatorid` int(11) NOT NULL,
   `action` text NOT NULL,
   `itemid` int(11) NOT NULL,
-  `itemType` enum('prod','group','party','topic','board') NOT NULL,
+  `itemType` enum('prod','group','party','topic','board','user') NOT NULL,
   `additionalData` text NOT NULL,
   `date` datetime /* mariadb-5.3 */ NOT NULL,
   PRIMARY KEY (`id`),
