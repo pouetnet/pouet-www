@@ -10,7 +10,7 @@ body {
   font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
   margin: 0px;
   padding: 0px;
-  color: #ffffff;
+  color: white;
 }
 
 @media screen and (min-width: 600px) {
@@ -219,7 +219,7 @@ nav li a {
 }
 
 .pouettbl {
-  background: #000000;
+  background: black;
   border: 0px;
   margin: 0px auto 20px;
   /*width: 90%;*/
@@ -240,7 +240,7 @@ nav li a {
 
 .pouettbl h2 {
   background: #224488;
-  color: #ffffff;
+  color: white;
   padding: 3px;
   border: 0px;
   margin: 1px;
@@ -249,7 +249,7 @@ nav li a {
 }
 
 .boxtable {
-  background: #000000;
+  background: black;
   padding: 0px;
   border: 1px solid black;
   margin: 0px auto 20px;
@@ -330,7 +330,7 @@ th .sucks {
 
 .pouettbl .content {
   background: #446688;
-  color: #ffffff;
+  color: white;
   border: 1px solid black;
   padding: 2px;
   border: 0px;
@@ -649,7 +649,7 @@ img.avatar {
 }
 
 #pouetbox_onelinerview time, #pouetbox_latestoneliner time {
-  color: #cccccc;
+  color: #CCCCCC;
 }
 
 #pouetbox_onelinerview li, #pouetbox_latestoneliner li, #pouetbox_prodcomments .content, #pouetbox_bbsview .content {
@@ -771,7 +771,7 @@ img.avatar {
   padding: 1rem;
   box-sizing: border-box;
   object-fit: contain;
-  background: #000c;
+  background: rgba(0, 0, 0, 0.8);
   image-rendering: pixelated;
   z-index: 1000;
 }
@@ -1012,15 +1012,15 @@ img.avatar {
 }
 
 #pouetbox_prodcomments .comment.author .content {
-  background: #5c5288;
+  background: #5C5288;
 }
 
 #pouetbox_prodcomments .comment.author .foot {
-  background: #7a76a8;
+  background: #7A76A8;
 }
 
 #pouetbox_prodcomments .comment.author a {
-  color: #d0bbe4;
+  color: #D0BBE4;
 }
 
 #pouetbox_prodcomments .comment.author .bbs_quote blockquote, #pouetbox_prodcomments .comment.author .bbs_code code {
@@ -1086,7 +1086,7 @@ img.avatar {
 }
 
 #pouetbox_usermain #contriblist li span.releaseYear {
-  color: #99A;
+  color: #9999AA;
 }
 
 #pouetbox_usermain #logolist li {
@@ -1116,7 +1116,7 @@ img.avatar {
 
 #pouetbox_usermain .header {
   border: 0 none;
-  color: #FFFFFF;
+  color: white;
   font-style: italic;
   margin-top: 10px;
   padding: 3px;
@@ -1382,8 +1382,8 @@ img.avatar {
 }
 
 .bbs_quote blockquote, .bbs_code code {
-  border: 1px solid #8ac;
-  background-color: #579;
+  border: 1px solid #88AACC;
+  background-color: #557799;
   padding: .5em;
   margin-top: .5em;
   display: block;
@@ -1684,7 +1684,7 @@ tr.sortable th .sort_thumbup.selected, tr.sortable th .sort_thumbpig.selected, t
 }
 
 #pouetbox_searchbbs .searchhighlight {
-  background: yellow;
+  background: #FFFF00;
   color: black;
 }
 
@@ -2201,7 +2201,7 @@ input.autocompleteSearch {
 #testbanner {
   background: none repeat scroll 0 0 #AA5555;
   border: 2px solid black;
-  color: #FFFFFF;
+  color: white;
   font-weight: bold;
   height: 60px;
   opacity: 0.8;
@@ -2331,7 +2331,7 @@ body>.customizerBox.floaty .content {
 }
 
 #pouetbox_customizer .column .placeholder {
-  outline: #6688aa dashed 3px;
+  outline: #6688AA dashed 3px;
   outline-offset: -3px;
   height: 32px;
   margin-bottom: 5px;
@@ -2437,7 +2437,7 @@ body>.customizerBox.floaty .content {
 
 .newsTickers li {
   background: rgba(85, 119, 153, 0.8);
-  border-bottom: 1px solid rgb(255, 255, 255, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
   padding: 4px;
 }
 
@@ -2466,7 +2466,7 @@ body>.customizerBox.floaty .content {
 }
 
 .newsTickers li.meteoriks a {
-  color: #ffdb4c;
+  color: #FFDB4C;
 }
 
 #largescreenshot-overlay {
