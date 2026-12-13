@@ -5,12 +5,11 @@
 }
 
 body {
-  background: #3A6EA5 url("gfx/trumpet.svg");
   font-size: 9pt;
   font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
   margin: 0px;
   padding: 0px;
-  color: #ffffff;
+  color: white;
 }
 
 @media screen and (min-width: 600px) {
@@ -34,9 +33,10 @@ img {
   border: 0px;
 }
 
-input, select, option {
+/* form controls use the page's font */
+input, select, option, textarea {
   font-size: 9pt;
-  font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+  font-family: inherit;
   font-weight: normal;
 }
 
@@ -45,8 +45,6 @@ optgroup option {
 }
 
 textarea {
-  font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
-  font-size: 9pt;
   padding: 2px;
 }
 
@@ -63,8 +61,10 @@ input[type="radio"], input[type="checkbox"] {
   vertical-align: middle;
 }
 
-input[type="submit"][value="Submit"], input[type="submit"][value="submit"] {
-  background: url("gfx/submit.gif") top left no-repeat;
+/* submit buttons drawn as an image, with their text hidden */
+input[type="submit"][value="Submit"], input[type="submit"][value="submit"],
+input[type="submit"][value="preview"], input[type="submit"][value="Preview"], #submitPreview,
+#watchlistFrm input[type='submit'] {
   width: 45px;
   height: 18px;
   overflow: hidden;
@@ -75,17 +75,13 @@ input[type="submit"][value="Submit"], input[type="submit"][value="submit"] {
   color: transparent;
 }
 
+input[type="submit"][value="Submit"], input[type="submit"][value="submit"] {
+  background: url("gfx/submit.gif") top left no-repeat;
+}
+
 input[type="submit"][value="preview"], input[type="submit"][value="Preview"], #submitPreview {
   background: url("gfx/preview.png") top left no-repeat;
   margin-right: 3px;
-  width: 45px;
-  height: 18px;
-  overflow: hidden;
-  text-indent: -90px;
-  border: 0px;
-  cursor: hand;
-  cursor: pointer;
-  color: transparent;
 }
 
 header {
@@ -197,6 +193,7 @@ nav li {
   display: inline;
   background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAEAQMAAACTPww9AAAAA1BMVEX8/vwlkMVqAAAACklEQVR4XmOAAgAACAABnWENdQAAAABJRU5ErkJggg==) center right no-repeat;
   padding-right: 9px;
+  text-shadow: 0px 0px 3px black, 0px 0px 3px black;
 }
 
 nav li:first-child {
@@ -219,7 +216,7 @@ nav li a {
 }
 
 .pouettbl {
-  background: #000000;
+  background: black;
   border: 0px;
   margin: 0px auto 20px;
   /*width: 90%;*/
@@ -246,7 +243,7 @@ nav li a {
 #pouetbox_listsmain #listsname,
 body>.customizerBox.floaty h2 {
   background: #224488;
-  color: #ffffff;
+  color: white;
   padding: 3px;
   border: 0px;
   margin: 1px;
@@ -262,7 +259,7 @@ body>.customizerBox.floaty h2 {
 }
 
 .boxtable {
-  background: #000000;
+  background: black;
   padding: 0px;
   border: 1px solid black;
   margin: 0px auto 20px;
@@ -319,16 +316,6 @@ th .sucks
   height: 16px;
 }
 
-th .rulez {
-  background: url("gfx/rulez.svg") top left no-repeat;
-}
-th .isok {
-  background: url("gfx/isok.svg") top left no-repeat;
-}
-th .sucks {
-  background: url("gfx/sucks.svg") top left no-repeat;
-}
-
 .pouettbl .boxlist {
   padding: 0px;
   border: 0px;
@@ -344,8 +331,7 @@ th .sucks {
 .pouettbl .content,
 body>.customizerBox.floaty .content {
   background: #446688;
-  color: #ffffff;
-  border: 1px solid black;
+  color: white;
   padding: 2px;
   border: 0px;
   margin: 1px;
@@ -527,6 +513,10 @@ img.avatar {
   vertical-align: -25%;
   width: 16px;
   height: 16px;
+}
+
+/* avatars are pixel art: scale them up without smoothing */
+img.avatar, #pouetbox_usermain .bigavatar {
   image-rendering: -moz-crisp-edges;
   /* Firefox */
   image-rendering: -o-crisp-edges;
@@ -536,10 +526,6 @@ img.avatar {
   image-rendering: pixelated;
   -ms-interpolation-mode: nearest-neighbor;
   /* IE (non-standard property) */
-}
-
-.center {
-  text-align: center;
 }
 
 #pouetbox_latestbbs .avatar {
@@ -626,7 +612,7 @@ img.avatar {
 }
 
 #pouetbox_onelinerview time, #pouetbox_latestoneliner time {
-  color: #cccccc;
+  color: #CCCCCC;
 }
 
 #pouetbox_onelinerview li, #pouetbox_latestoneliner li, #pouetbox_prodcomments .content, #pouetbox_bbsview .content {
@@ -661,10 +647,6 @@ img.avatar {
 #pouetbox_prodmain #partytable {
   border-collapse: collapse;
   text-align: left;
-}
-
-#pouetbox_prodmain #partytable td {
-  padding: 1px;
 }
 
 #pouetbox_prodmain #partytable td, #pouetbox_prodmain #partytable th {
@@ -748,7 +730,7 @@ img.avatar {
   padding: 1rem;
   box-sizing: border-box;
   object-fit: contain;
-  background: #000c;
+  background: rgba(0, 0, 0, 0.8);
   image-rendering: pixelated;
   z-index: 1000;
 }
@@ -893,23 +875,23 @@ img.avatar {
   width: 75%;
 }
 
-.navbar {
+.navbar, .boxtable.pagedtable td.nav {
   background: #224488;
   font-weight: bold;
   text-align: center;
   margin: 1px;
   color: #9FCFFF;
+}
+
+.navbar {
   height: 22px;
   clear: both;
+  padding: 4px;
 }
 
 #pouetbox_bbsview .blank {
   background: #224488;
   height: 16px;
-}
-
-.navbar {
-  padding: 4px;
 }
 
 #pouetbox_bbsview .threadcategory {
@@ -964,11 +946,6 @@ img.avatar {
 
 #pouetbox_bbsview {
   display: block;
-  width: 75%;
-}
-
-#pouetbox_prodcomments img {
-  max-width: 95%;
 }
 
 #pouetbox_prodcomments .foot, #pouetbox_bbsview .foot {
@@ -1025,15 +1002,6 @@ img.avatar {
 #pouetbox_usermain .bigavatar {
   float: right;
   padding: 5px;
-  image-rendering: -moz-crisp-edges;
-  /* Firefox */
-  image-rendering: -o-crisp-edges;
-  /* Opera */
-  image-rendering: -webkit-pixelated;
-  /* Webkit (non-standard naming) */
-  image-rendering: pixelated;
-  -ms-interpolation-mode: nearest-neighbor;
-  /* IE (non-standard property) */
 }
 
 #pouetbox_usermain .bigavatar img {
@@ -1059,11 +1027,10 @@ img.avatar {
 }
 
 #pouetbox_usermain #contriblist li span.releaseYear {
-  color: #99A;
+  color: #9999AA;
 }
 
 #pouetbox_usermain #logolist li {
-  background: #3A6EA5 url("gfx/trumpet.svg");
   text-align: center;
 }
 
@@ -1089,7 +1056,7 @@ img.avatar {
 
 #pouetbox_usermain .header {
   border: 0 none;
-  color: #FFFFFF;
+  color: white;
   font-style: italic;
   margin-top: 10px;
   padding: 3px;
@@ -1161,28 +1128,23 @@ img.avatar {
   font-size: 0px;
 }
 
-.vote.rulez, .toplist.rulez, .prodthumbs .rulez, #avgstats .rulez, .icon.rulez, .votesavg .rulez, .rowvote.rulez {
+th .rulez, .vote.rulez, .toplist.rulez, .prodthumbs .rulez, #avgstats .rulez, .icon.rulez, .votesavg .rulez, .rowvote.rulez,
+#pouetbox_prodpost #prodvote label#ratingrulez {
   background: url("gfx/rulez.svg") top left no-repeat;
 }
 
-.vote.sucks, .toplist.sucks, .prodthumbs .sucks, #avgstats .sucks, .icon.sucks, .votesavg .sucks, .rowvote.sucks {
+th .sucks, .vote.sucks, .toplist.sucks, .prodthumbs .sucks, #avgstats .sucks, .icon.sucks, .votesavg .sucks, .rowvote.sucks,
+#pouetbox_prodpost #prodvote label#ratingsucks {
   background: url("gfx/sucks.svg") top left no-repeat;
 }
 
-.vote.isok, .toplist.isok, .prodthumbs .isok, #avgstats .isok, .icon.isok, .votesavg .isok, .rowvote.isok {
+th .isok, .vote.isok, .toplist.isok, .prodthumbs .isok, #avgstats .isok, .icon.isok, .votesavg .isok, .rowvote.isok,
+#pouetbox_prodpost #prodvote label#ratingpig {
   background: url("gfx/isok.svg") top left no-repeat;
 }
 
-.rowvote.rulez {
-  background: url("gfx/rulez.svg") 2px 2px no-repeat;
-}
-
-.rowvote.sucks {
-  background: url("gfx/sucks.svg") 2px 2px no-repeat;
-}
-
-.rowvote.isok {
-  background: url("gfx/isok.svg") 2px 2px no-repeat;
+.rowvote.rulez, .rowvote.sucks, .rowvote.isok {
+  background-position: 2px 2px;
 }
 
 #pouetbox_feedpoundsoff li{
@@ -1198,14 +1160,6 @@ img.avatar {
 
 .vote.cdc, #avgstats .cdc {
   background: url("gfx/titles/coupdecoeur.svg") top left no-repeat;
-}
-
-.boxtable.pagedtable td.nav {
-  background: #224488;
-  font-weight: bold;
-  text-align: center;
-  margin: 1px;
-  color: #9FCFFF;
 }
 
 #pouetbox_groupmain th#groupname {
@@ -1355,8 +1309,8 @@ img.avatar {
 }
 
 .bbs_quote blockquote, .bbs_code code {
-  border: 1px solid #8ac;
-  background-color: #579;
+  border: 1px solid #88AACC;
+  background-color: #557799;
   padding: .5em;
   margin-top: .5em;
   display: block;
@@ -1391,20 +1345,6 @@ img.avatar {
   display: inline-block;
   height: 16px;
 }
-
-#pouetbox_prodpost #prodvote label#ratingrulez {
-  background: url("gfx/rulez.svg") top left no-repeat;
-}
-
-#pouetbox_prodpost #prodvote label#ratingpig {
-  background: url("gfx/isok.svg") top left no-repeat;
-}
-
-#pouetbox_prodpost #prodvote label#ratingsucks {
-  background: url("gfx/sucks.svg") top left no-repeat;
-}
-
-#pouetbox_grouplist, #pouetbox_partylist {}
 
 #pouetbox_grouplist ul {
   list-style: none;
@@ -1642,7 +1582,7 @@ tr.sortable th .sort_thumbup.selected, tr.sortable th .sort_thumbpig.selected, t
 }
 
 #pouetbox_searchbbs .searchhighlight {
-  background: yellow;
+  background: #FFFF00;
   color: black;
 }
 
@@ -1721,10 +1661,6 @@ tr.sortable th .sort_thumbup.selected, tr.sortable th .sort_thumbpig.selected, t
 
 #pouetbox_account #customizer .formifier .row>input {
   width: 50px;
-}
-
-#pouetbox_account .account-cdcs .formifier .row>label {
-  width: 200px;
 }
 
 #pouetbox_account .account-cdcs .formifier .row>label {
@@ -2068,7 +2004,9 @@ input.autocompleteSearch {
   padding: 0px 2px;
 }
 
-.logovote .content {
+/* the trumpet wallpaper behind the page, the user page's logo list and the logo vote boxes.
+   It stays after the box rules so the logo vote box wins over `.pouettbl .content`. */
+body, #pouetbox_usermain #logolist li, .logovote .content {
   background: #3A6EA5 url("gfx/trumpet.svg");
 }
 
@@ -2149,7 +2087,7 @@ input.autocompleteSearch {
 #testbanner {
   background: none repeat scroll 0 0 #AA5555;
   border: 2px solid black;
-  color: #FFFFFF;
+  color: white;
   font-weight: bold;
   height: 60px;
   opacity: 0.8;
@@ -2184,12 +2122,6 @@ input.autocompleteSearch {
   background: url("gfx/watchlist-on.png") top left no-repeat;
   width: 16px;
   height: 16px;
-  overflow: hidden;
-  text-indent: -90px;
-  border: 0px;
-  cursor: hand;
-  cursor: pointer;
-  color: transparent;
 }
 
 #watchlistFrm input[type='submit'].add {
@@ -2258,7 +2190,7 @@ body>.customizerBox.floaty {
 }
 
 #pouetbox_customizer .column .placeholder {
-  outline: #6688aa dashed 3px;
+  outline: #6688AA dashed 3px;
   outline-offset: -3px;
   height: 32px;
   margin-bottom: 5px;
@@ -2364,7 +2296,7 @@ body>.customizerBox.floaty {
 
 .newsTickers li {
   background: rgba(85, 119, 153, 0.8);
-  border-bottom: 1px solid rgb(255, 255, 255, 0.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
   padding: 4px;
 }
 
@@ -2393,29 +2325,5 @@ body>.customizerBox.floaty {
 }
 
 .newsTickers li.meteoriks a {
-  color: #ffdb4c;
-}
-
-#largescreenshot-overlay {
-  position: fixed;
-  background: #000000ba;
-  width: 100vw;
-  height: 100vh;
-  top: 0;
-  left: 0;
-  text-align: center;
-}
-
-#largescreenshot-overlay img {
-  max-width: 90%;
-  margin: 10px auto;
-  max-height: calc(100% - 20px);
-}
-
-nav {
-background-color: #224488;
-}
-
-nav li {
-text-shadow: 0px 0px 3px black, 0px 0px 3px black;
+  color: #FFDB4C;
 }
