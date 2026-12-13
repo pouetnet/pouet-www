@@ -55,10 +55,24 @@ class PouetBoxAdminEditUser extends PouetBox
         }
         return [];
     }
+    // The level and rights the form is filled from, sent back with it.
+    // Validate() refuses a save if they changed in between: a page left open
+    // would otherwise undo a ban another moderator made in the meantime
+    public function GetState()
+    {
+        $state = [$this->user->level];
+        foreach (PouetUser::POSTING_PERMISSIONS as $permission) {
+            $state[] = (int) $this->user->$permission;
+        }
+        return implode(",", $state);
+    }
     public function Validate($data)
     {
         if (!$this->GetAllowedLevels()) {
             return ["not allowed lol !"];
+        }
+        if (@$data["loadedState"] !== $this->GetState()) {
+            return ["this user has changed since you opened the page: have another look !"];
         }
         return [];
     }
@@ -68,11 +82,10 @@ class PouetBoxAdminEditUser extends PouetBox
         if (in_array(@$data["level"], $this->GetAllowedLevels(), true)) {
             $a["level"] = $data["level"];
         }
-        $a["permissionSubmitItems"] = (int) ($data["permissionSubmitItems"] == "on");
-        $a["permissionOpenBBS"] = (int) ($data["permissionOpenBBS"] == "on");
-        $a["permissionPostBBS"] = (int) ($data["permissionPostBBS"] == "on");
-        $a["permissionPostOneliner"] = (int) ($data["permissionPostOneliner"] == "on");
-        $a["permissionPostComments"] = (int) (@$data["permissionPostComments"] == "on");
+        foreach (PouetUser::POSTING_PERMISSIONS as $permission) {
+            // A browser doesn't send a box that isn't ticked
+            $a[$permission] = (int) (@$data[$permission] == "on");
+        }
         SQLLib::UpdateRow("users", $a, "id=" . (int) $this->user->id);
 
         // The users table doesn't say when someone was banned or by whom:
@@ -132,6 +145,10 @@ class PouetBoxAdminEditUser extends PouetBox
                 "name" => "allow user to comment on prods",
                 "type" => "checkbox",
                 "value" => $this->user->permissionPostComments,
+            ],
+            "loadedState" => [
+                "type" => "hidden",
+                "value" => $this->GetState(),
             ],
         ];
         if (!$allowedLevels) {

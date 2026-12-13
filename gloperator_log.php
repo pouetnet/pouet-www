@@ -2,6 +2,13 @@
 
 require_once("bootstrap.inc.php");
 
+// The database compares itemType loosely: "USER" and "user " both match
+// 'user'. Only these exact spellings are looked up, so that no other one
+// gets a user's log past the check below
+if (!in_array(@$_GET["what"], ["prod", "group", "party", "topic", "board", "user"], true)) {
+    $_GET["what"] = "";
+}
+
 // The other logs are public, but a user's log says who was banned or lost
 // posting rights, when and by whom: that one is for moderators only
 if (@$_GET["what"] == "user" && !($currentUser && $currentUser->IsModerator())) {
