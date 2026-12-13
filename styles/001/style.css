@@ -425,8 +425,9 @@ td.date {
 #pouetbox_upcomingparties h2 { background-image: url("gfx/titles/dpnet.gif"); }
 .pouetbox_newsbox h3 { background-image: url("gfx/titles/bitfellas.svg"); }
 
-#pouetbox_stats {
-  width: 100%;
+/* the stats table's first row is its title, so it is not tucked under an h2 like other box tables */
+#pouetbox_stats .boxtable {
+  margin-top: 0px;
 }
 
 #pouetbox_stats th.header {

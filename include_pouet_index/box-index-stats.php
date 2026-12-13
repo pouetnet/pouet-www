@@ -36,9 +36,14 @@ class PouetBoxIndexStats extends PouetBoxCachable
         $this->data["youtube"] = (int) SQLLib::SelectRow("SELECT COUNT(0) AS c FROM prods LEFT JOIN downloadlinks ON downloadlinks.prod = prods.id AND downloadlinks.type LIKE '%youtube%' WHERE downloadlinks.type IS NOT NULL")->c;
     }
 
-    public function Render()
+    public function RenderTitle()
     {
-        echo "<table class='boxtable' id='" . $this->uniqueID . "'>\n";
+        // the title is the table's first row (see RenderBody), so that "-24h" sits in the cell above the numbers
+    }
+
+    public function RenderBody()
+    {
+        echo "<table class='boxtable'>\n";
         $n = 0;
         echo "<tr>\n";
         echo "  <th class='header'>" . $this->title . "</th>\n";
