@@ -21,7 +21,9 @@ class PouetBoxBBSOpen extends PouetBox
             return "you have to be logged in!";
         }
 
-        if (!$currentUser->CanOpenNewBBSTopic()) {
+        // A new topic comes with its first post, so it takes both rights: the
+        // form below is already hidden without the second one
+        if (!$currentUser->CanOpenNewBBSTopic() || !$currentUser->CanPostInBBS()) {
             return "not allowed lol.";
         }
 

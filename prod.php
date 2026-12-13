@@ -1056,6 +1056,13 @@ class PouetBoxProdPost extends PouetBox
             $box->RenderBody();
         } else {
             if (!$currentUser->CanPostInProdComments()) {
+                echo "<div class='content'>\n";
+                if ($currentUser->IsWaitingForApproval()) {
+                    echo " you can comment once a moderator has approved your account.\n";
+                } else {
+                    echo " you can't comment on prods.\n";
+                }
+                echo "</div>\n";
                 return;
             }
 

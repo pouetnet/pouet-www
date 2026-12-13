@@ -54,4 +54,12 @@ echo "</header>\n";
 if (POUET_TEST) {
     echo "<div id='testbanner'>THIS POUET IS IN TEST MODE!</div>\n";
 }
+
+// The forms such an account can't use are just missing from the pages: say why
+if ($currentUser && $currentUser->IsWaitingForApproval()) {
+    echo "<div id='approvalbanner'>\n";
+    echo "  <strong>your account is waiting for a moderator's approval.</strong>\n";
+    echo "  You can browse as usual, but until then you can't comment, post on the BBS or the oneliner, or submit anything.\n";
+    echo "</div>\n";
+}
 ?>

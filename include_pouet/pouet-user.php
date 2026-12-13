@@ -10,6 +10,7 @@ class PouetUser extends BM_Class
     public $permissionOpenBBS;
     public $permissionPostBBS;
     public $permissionPostOneliner;
+    public $permissionPostComments;
     public $avatar;
     public $glops;
     public $registerDate;
@@ -30,13 +31,16 @@ class PouetUser extends BM_Class
     // non-db fields
     public $stats = [];
 
+    // What a new account can't do while it waits for a moderator: see Create()
+    public const POSTING_PERMISSIONS = ["permissionSubmitItems","permissionOpenBBS","permissionPostBBS","permissionPostOneliner","permissionPostComments"];
+
     public static function getTable()
     {
         return "users";
     }
     public static function getFields()
     {
-        return ["id","nickname","level","permissionSubmitItems","permissionPostBBS","permissionOpenBBS","permissionPostOneliner","avatar","glops","registerDate","lastLogin","thumbups","thumbdowns"];
+        return ["id","nickname","level","permissionSubmitItems","permissionPostBBS","permissionOpenBBS","permissionPostOneliner","permissionPostComments","avatar","glops","registerDate","lastLogin","thumbups","thumbdowns"];
     }
     public static function getExtendedFields()
     {
@@ -85,7 +89,43 @@ class PouetUser extends BM_Class
         $a["registerDate"] = date("Y-m-d H:i:s");
         $a["lastip"] = $_SERVER["REMOTE_ADDR"];
         $a["lasthost"] = gethostbyaddr($_SERVER["REMOTE_ADDR"]);
+        // A banned user who signs up again mostly comes back from the same
+        // network, and posts within minutes. An account created from the
+        // network of a banned one starts without posting rights, until a
+        // moderator gives them back in admin_user_edit.php
+        if (self::GetBannedUserOnSameNetwork($_SERVER["REMOTE_ADDR"])) {
+            foreach (self::POSTING_PERMISSIONS as $permission) {
+                $a[$permission] = 0;
+            }
+        }
         SQLLib::InsertRow("users", $a);
+    }
+    // The id of a banned account that was last seen in the same IPv4 /24 as
+    // $ip within the past year, or null. IPv6 addresses never match: the site
+    // has no AAAA record, so nobody reaches it over IPv6
+    public static function GetBannedUserOnSameNetwork($ip)
+    {
+        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+            return null;
+        }
+        $network = substr($ip, 0, strrpos($ip, ".") + 1);
+        $row = SQLLib::SelectRow(sprintf_esc(
+            "SELECT id FROM users WHERE level = 'banned' AND lastip LIKE '%s%%' AND lastlogin > '%s' LIMIT 1",
+            $network,
+            date("Y-m-d H:i:s", strtotime("-1 year")),
+        ));
+        return $row ? (int) $row->id : null;
+    }
+    // True for an account with no posting rights at all, which is how Create()
+    // leaves the ones a moderator has to approve
+    public function IsWaitingForApproval()
+    {
+        foreach (self::POSTING_PERMISSIONS as $permission) {
+            if ($this->$permission != 0) {
+                return false;
+            }
+        }
+        return !$this->IsBanned();
     }
     public function CalculateGlops()
     {
@@ -222,7 +262,7 @@ class PouetUser extends BM_Class
     }
     public function CanPostInProdComments()
     {
-        return true;
+        return $this->permissionPostComments != 0;
     }
     public function CanSubmitItems()
     {
@@ -249,9 +289,11 @@ class PouetUser extends BM_Class
         unset($array["lasthost"]);
         unset($array["sceneIDLastRefresh"]);
         unset($array["sceneIDData"]);
-        unset($array["permissionSubmitItems"]);
-        unset($array["permissionPostBBS"]);
-        unset($array["permissionPostOneliner"]);
+        // api.pouet.net and the data dumps publish this: a 0 would point at
+        // the accounts held at sign-up, and at whoever a moderator restricted
+        foreach (self::POSTING_PERMISSIONS as $permission) {
+            unset($array[$permission]);
+        }
         return $array;
     }
 };
