@@ -39,24 +39,37 @@ class PouetBoxAdminStaff extends PouetBox
 
     public function RenderBody()
     {
+        global $currentUser;
+        // Only moderators could see when an account last logged in before
+        // this page (user edit page, latest sign-ups): keep it that way
+        $showLastSeen = $currentUser->IsModerator();
+
         echo "<table class='boxtable'>\n";
         foreach (self::LEVELS as $level => $heading) {
             $users = @$this->usersByLevel[$level] ?: [];
             if (!$users) {
                 continue;
             }
+            // One tbody per level: the odd/even row colors count from the
+            // start of it, so every group starts on the same color
+            echo "<tbody>\n";
             echo "<tr>\n";
             echo "  <th>" . _html($heading) . " (" . count($users) . ")</th>\n";
             echo "  <th>member since</th>\n";
-            echo "  <th>last seen</th>\n";
+            if ($showLastSeen) {
+                echo "  <th>last seen</th>\n";
+            }
             echo "</tr>\n";
             foreach ($users as $user) {
                 echo "<tr>\n";
                 echo "  <td>" . $user->PrintLinkedAvatar() . " " . $user->PrintLinkedName() . "</td>\n";
-                echo "  <td class='date'>" . _html(substr((string) $user->registerDate, 0, 10)) . "</td>\n";
-                echo "  <td class='date'>" . ($user->lastLogin ? _html(substr($user->lastLogin, 0, 10)) : "never") . "</td>\n";
+                echo "  <td class='date'>" . ($user->registerDate ? _html(substr($user->registerDate, 0, 10)) : "unknown") . "</td>\n";
+                if ($showLastSeen) {
+                    echo "  <td class='date'>" . ($user->lastLogin ? _html(substr($user->lastLogin, 0, 10)) : "never") . "</td>\n";
+                }
                 echo "</tr>\n";
             }
+            echo "</tbody>\n";
         }
         echo "</table>\n";
     }
