@@ -5,7 +5,6 @@
 }
 
 body {
-  background: #3A6EA5 url("gfx/trumpet.svg");
   font-size: 9pt;
   font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
   margin: 0px;
@@ -34,9 +33,10 @@ img {
   border: 0px;
 }
 
-input, select, option {
+/* form controls use the page's font */
+input, select, option, textarea {
   font-size: 9pt;
-  font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+  font-family: inherit;
   font-weight: normal;
 }
 
@@ -45,8 +45,6 @@ optgroup option {
 }
 
 textarea {
-  font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
-  font-size: 9pt;
   padding: 2px;
 }
 
@@ -63,8 +61,10 @@ input[type="radio"], input[type="checkbox"] {
   vertical-align: middle;
 }
 
-input[type="submit"][value="Submit"], input[type="submit"][value="submit"] {
-  background: url("gfx/submit.gif") top left no-repeat;
+/* submit buttons drawn as an image, with their text hidden */
+input[type="submit"][value="Submit"], input[type="submit"][value="submit"],
+input[type="submit"][value="preview"], input[type="submit"][value="Preview"], #submitPreview,
+#watchlistFrm input[type='submit'] {
   width: 45px;
   height: 18px;
   overflow: hidden;
@@ -75,17 +75,13 @@ input[type="submit"][value="Submit"], input[type="submit"][value="submit"] {
   color: transparent;
 }
 
+input[type="submit"][value="Submit"], input[type="submit"][value="submit"] {
+  background: url("gfx/submit.gif") top left no-repeat;
+}
+
 input[type="submit"][value="preview"], input[type="submit"][value="Preview"], #submitPreview {
   background: url("gfx/preview.png") top left no-repeat;
   margin-right: 3px;
-  width: 45px;
-  height: 18px;
-  overflow: hidden;
-  text-indent: -90px;
-  border: 0px;
-  cursor: hand;
-  cursor: pointer;
-  color: transparent;
 }
 
 header {
@@ -305,16 +301,6 @@ th .sucks
   display: inline-block;
   width: 16px;
   height: 16px;
-}
-
-th .rulez {
-  background: url("gfx/rulez.svg") top left no-repeat;
-}
-th .isok {
-  background: url("gfx/isok.svg") top left no-repeat;
-}
-th .sucks {
-  background: url("gfx/sucks.svg") top left no-repeat;
 }
 
 .pouettbl .boxlist {
@@ -550,6 +536,10 @@ img.avatar {
   vertical-align: -25%;
   width: 16px;
   height: 16px;
+}
+
+/* avatars are pixel art: scale them up without smoothing */
+img.avatar, #pouetbox_usermain .bigavatar {
   image-rendering: -moz-crisp-edges;
   /* Firefox */
   image-rendering: -o-crisp-edges;
@@ -1039,15 +1029,6 @@ img.avatar {
 #pouetbox_usermain .bigavatar {
   float: right;
   padding: 5px;
-  image-rendering: -moz-crisp-edges;
-  /* Firefox */
-  image-rendering: -o-crisp-edges;
-  /* Opera */
-  image-rendering: -webkit-pixelated;
-  /* Webkit (non-standard naming) */
-  image-rendering: pixelated;
-  -ms-interpolation-mode: nearest-neighbor;
-  /* IE (non-standard property) */
 }
 
 #pouetbox_usermain .bigavatar img {
@@ -1077,7 +1058,6 @@ img.avatar {
 }
 
 #pouetbox_usermain #logolist li {
-  background: #3A6EA5 url("gfx/trumpet.svg");
   text-align: center;
 }
 
@@ -1175,15 +1155,18 @@ img.avatar {
   font-size: 0px;
 }
 
-.vote.rulez, .toplist.rulez, .prodthumbs .rulez, #avgstats .rulez, .icon.rulez, .votesavg .rulez, .rowvote.rulez {
+th .rulez, .vote.rulez, .toplist.rulez, .prodthumbs .rulez, #avgstats .rulez, .icon.rulez, .votesavg .rulez, .rowvote.rulez,
+#pouetbox_prodpost #prodvote label#ratingrulez {
   background: url("gfx/rulez.svg") top left no-repeat;
 }
 
-.vote.sucks, .toplist.sucks, .prodthumbs .sucks, #avgstats .sucks, .icon.sucks, .votesavg .sucks, .rowvote.sucks {
+th .sucks, .vote.sucks, .toplist.sucks, .prodthumbs .sucks, #avgstats .sucks, .icon.sucks, .votesavg .sucks, .rowvote.sucks,
+#pouetbox_prodpost #prodvote label#ratingsucks {
   background: url("gfx/sucks.svg") top left no-repeat;
 }
 
-.vote.isok, .toplist.isok, .prodthumbs .isok, #avgstats .isok, .icon.isok, .votesavg .isok, .rowvote.isok {
+th .isok, .vote.isok, .toplist.isok, .prodthumbs .isok, #avgstats .isok, .icon.isok, .votesavg .isok, .rowvote.isok,
+#pouetbox_prodpost #prodvote label#ratingpig {
   background: url("gfx/isok.svg") top left no-repeat;
 }
 
@@ -1388,18 +1371,6 @@ img.avatar {
   vertical-align: middle;
   display: inline-block;
   height: 16px;
-}
-
-#pouetbox_prodpost #prodvote label#ratingrulez {
-  background: url("gfx/rulez.svg") top left no-repeat;
-}
-
-#pouetbox_prodpost #prodvote label#ratingpig {
-  background: url("gfx/isok.svg") top left no-repeat;
-}
-
-#pouetbox_prodpost #prodvote label#ratingsucks {
-  background: url("gfx/sucks.svg") top left no-repeat;
 }
 
 #pouetbox_grouplist ul {
@@ -2085,7 +2056,9 @@ input.autocompleteSearch {
   padding: 0px 2px;
 }
 
-.logovote .content {
+/* the trumpet wallpaper behind the page, the user page's logo list and the logo vote boxes.
+   It stays after the box rules so the logo vote box wins over `.pouettbl .content`. */
+body, #pouetbox_usermain #logolist li, .logovote .content {
   background: #3A6EA5 url("gfx/trumpet.svg");
 }
 
@@ -2201,12 +2174,6 @@ input.autocompleteSearch {
   background: url("gfx/watchlist-on.png") top left no-repeat;
   width: 16px;
   height: 16px;
-  overflow: hidden;
-  text-indent: -90px;
-  border: 0px;
-  cursor: hand;
-  cursor: pointer;
-  color: transparent;
 }
 
 #watchlistFrm input[type='submit'].add {
