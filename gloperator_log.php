@@ -2,6 +2,20 @@
 
 require_once("bootstrap.inc.php");
 
+// The database compares itemType loosely: "USER" and "user " both match
+// 'user'. Only these exact spellings are looked up, so that no other one
+// gets a user's log past the check below
+if (!in_array(@$_GET["what"], ["prod", "group", "party", "topic", "board", "user"], true)) {
+    $_GET["what"] = "";
+}
+
+// The other logs are public, but a user's log says who was banned or lost
+// posting rights, when and by whom: that one is for moderators only
+if (@$_GET["what"] == "user" && !($currentUser && $currentUser->IsModerator())) {
+    redirect("index.php");
+    exit();
+}
+
 class PouetBoxGloperatorLog extends PouetBox
 {
     public $logs;
@@ -47,6 +61,14 @@ class PouetBoxGloperatorLog extends PouetBox
                 echo $REQUESTTYPES[$r->action]::Display($_GET["which"], json_decode($r->additionalData, true));
             } else {
                 switch ($r->action) {
+                    case "user_edit":
+                        {
+                            $changes = [];
+                            foreach ((array) json_decode($r->additionalData, true) as $field => $change) {
+                                $changes[] = _html($field . ": " . $change["old"] . " → " . $change["new"]);
+                            }
+                            echo implode("<br>", $changes);
+                        } break;
                     default:
                         {
                             echo _html($r->additionalData);
@@ -66,6 +88,8 @@ class PouetBoxGloperatorLog extends PouetBox
             case "topic": printf("<a href='topic.php?which=%d'>back to the topic</a>", $_GET["which"]);
                 break;
             case "party": printf("<a href='party.php?which=%d'>back to the party</a>", $_GET["which"]);
+                break;
+            case "user": printf("<a href='user.php?who=%d'>back to the user</a>", $_GET["which"]);
                 break;
         }
         echo "</div>\n";
