@@ -72,6 +72,7 @@ class PouetBoxAdminEditUser extends PouetBox
         $a["permissionOpenBBS"] = (int) ($data["permissionOpenBBS"] == "on");
         $a["permissionPostBBS"] = (int) ($data["permissionPostBBS"] == "on");
         $a["permissionPostOneliner"] = (int) ($data["permissionPostOneliner"] == "on");
+        $a["permissionPostComments"] = (int) (@$data["permissionPostComments"] == "on");
         SQLLib::UpdateRow("users", $a, "id=" . (int) $this->user->id);
 
         // The users table doesn't say when someone was banned or by whom:
@@ -126,6 +127,11 @@ class PouetBoxAdminEditUser extends PouetBox
                 "name" => "allow user to post in the oneliner",
                 "type" => "checkbox",
                 "value" => $this->user->permissionPostOneliner,
+            ],
+            "permissionPostComments" => [
+                "name" => "allow user to comment on prods",
+                "type" => "checkbox",
+                "value" => $this->user->permissionPostComments,
             ],
         ];
         if (!$allowedLevels) {

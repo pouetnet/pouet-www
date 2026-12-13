@@ -127,8 +127,13 @@ if (get_login_id()) {
 
     $host = gethostbyaddr($_SERVER["REMOTE_ADDR"]);
     if ($host !== ".") {
+        // Not for a banned account: new sign-ups are compared with the last
+        // address of the banned ones (PouetUser::GetBannedUserOnSameNetwork),
+        // and a session it left open elsewhere, on a phone say, would move
+        // that address to another network with its one last request. The
+        // level can be NULL, hence <=>
         SQLLib::Query(sprintf_esc(
-            "update users set lastip='%s', lasthost='%s', lastlogin='%s' where id=%d",
+            "update users set lastip='%s', lasthost='%s', lastlogin='%s' where id=%d and not (level <=> 'banned')",
             $_SERVER["REMOTE_ADDR"],
             $host,
             date("Y-m-d H:i:s"),
