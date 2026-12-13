@@ -1479,16 +1479,12 @@ tr.sortable th a {
   padding-left: 16px;
 }
 
+/* the column the list is sorted by is not dimmed */
 tr.sortable th a.selected {
-  background-image: url("gfx/fleche1a.svg");
+  filter: none;
 }
 
 tr.sortable th a.reverse {
-  background-image: url("gfx/fleche2a.svg");
-  filter: brightness(0.75);
-}
-
-tr.sortable th a.reverse.selected {
   background-image: url("gfx/fleche2a.svg");
 }
 
