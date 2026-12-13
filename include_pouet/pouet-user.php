@@ -100,15 +100,24 @@ class PouetUser extends BM_Class
         }
         SQLLib::InsertRow("users", $a);
     }
-    // The id of a banned account that was last seen in the same IPv4 /24 as
-    // $ip within the past year, or null. IPv6 addresses never match: the site
-    // has no AAAA record, so nobody reaches it over IPv6
-    public static function GetBannedUserOnSameNetwork($ip)
+    // The network an address is in: its IPv4 /24, as the start of the
+    // address ("203.0.113.42" gives "203.0.113."). Null for anything else: the
+    // site has no AAAA record, so nobody reaches it over IPv6
+    public static function GetNetwork($ip)
     {
         if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
             return null;
         }
-        $network = substr($ip, 0, strrpos($ip, ".") + 1);
+        return substr($ip, 0, strrpos($ip, ".") + 1);
+    }
+    // The id of a banned account that was last seen on the same network as
+    // $ip within the past year, or null
+    public static function GetBannedUserOnSameNetwork($ip)
+    {
+        $network = self::GetNetwork($ip);
+        if (!$network) {
+            return null;
+        }
         $row = SQLLib::SelectRow(sprintf_esc(
             "SELECT id FROM users WHERE level = 'banned' AND lastip LIKE '%s%%' AND lastlogin > '%s' LIMIT 1",
             $network,
