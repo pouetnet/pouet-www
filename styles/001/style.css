@@ -421,21 +421,15 @@ td.date {
   background-position: 2px 2px;
 }
 
-#pouetbox_stats {
-  width: 100%;
-}
-
-#pouetbox_stats th.header {
-  padding: 0px;
+#pouetbox_stats h2 {
   padding-left: 22px;
   padding-bottom: 2px;
   background: #224488 url("gfx/titles/stats.svg") top left no-repeat;
   background-position: 2px 2px;
-  text-align: left;
 }
 
-#pouetbox_stats td:nth-child(2), #pouetbox_stats th:nth-child(2) {
-  text-align: right;
+#pouetbox_stats h2 .period {
+  float: right;
 }
 
 #pouetbox_cdc h2 {
@@ -474,6 +468,7 @@ td.date {
 
 #pouetbox_stats .stat {
   text-align: right;
+  white-space: nowrap;
 }
 
 .content li {
