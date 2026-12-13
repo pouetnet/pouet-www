@@ -853,19 +853,15 @@ img.avatar {
   text-align: left;
 }
 
-.innerbar_solo {
-  background: linear-gradient(#24468a, #a7d6f8 25%, #a7d6f8 33%, #547ab2, #24468a);
+.innerbar, .innerbar_solo {
+  background: linear-gradient(#224488, #A7D6F8 25%, #A7D6F8 33%, #547AB2, #224488);
   padding: 0px;
   margin: 0px 0px;
   height: 16px;
-  border: 1px solid black;
 }
 
-.innerbar {
-  background: linear-gradient(#24468a, #a7d6f8 25%, #a7d6f8 33%, #547ab2, #24468a);
-  padding: 0px;
-  margin: 0px 0px;
-  height: 16px;
+.innerbar_solo {
+  border: 1px solid black;
 }
 
 .innerbar span, .innerbar_solo span {
@@ -984,19 +980,19 @@ img.avatar {
 }
 
 #pouetbox_prodcomments .comment.author:target .content {
-  border: 3px solid #E8D1FF;
+  border: 3px solid #AA88CC;
 }
 
 #pouetbox_prodcomments .comment.author .content {
-  background: #5c5288;
+  background: #664488;
 }
 
 #pouetbox_prodcomments .comment.author .foot {
-  background: #7a76a8;
+  background: #8866AA;
 }
 
 #pouetbox_prodcomments .comment.author a {
-  color: #d0bbe4;
+  color: #CF9FFF;
 }
 
 #pouetbox_prodcomments .comment.author .bbs_quote blockquote, #pouetbox_prodcomments .comment.author .bbs_code code {
@@ -1444,16 +1440,12 @@ tr.sortable th a {
   padding-left: 16px;
 }
 
+/* the column the list is sorted by is not dimmed */
 tr.sortable th a.selected {
-  background-image: url("gfx/fleche1a.svg");
+  filter: none;
 }
 
 tr.sortable th a.reverse {
-  background-image: url("gfx/fleche2a.svg");
-  filter: brightness(0.75);
-}
-
-tr.sortable th a.reverse.selected {
   background-image: url("gfx/fleche2a.svg");
 }
 
@@ -1774,7 +1766,7 @@ tr.sortable th .sort_thumbup.selected, tr.sortable th .sort_thumbpig.selected, t
 }
 
 .autocompleteList {
-  border: 1px solid white;
+  border: 1px solid black;
   position: absolute;
   list-style: none;
   z-index: 20;
@@ -1920,7 +1912,7 @@ input.autocompleteSearch {
 }
 
 #errorOverlay {
-  background: #882230;
+  background: #883022;
 }
 
 #pouetbox_sceneorgawards h2, #pouetbox_meteorikawards h2 {
@@ -2327,7 +2319,7 @@ body>.customizerBox.floaty {
 }
 
 .brokenLink.error {
-  color: #f66;
+  color: #FF8888;
   font-weight: bold;
 }
 
@@ -2383,7 +2375,7 @@ body>.customizerBox.floaty {
   display: inline-block;
   background: none;
   border: 0;
-  color: red;
+  color: #FF8888;
   margin-left: 10px;
   cursor: pointer;
 }
