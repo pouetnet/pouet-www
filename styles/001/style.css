@@ -989,15 +989,15 @@ img.avatar, #pouetbox_usermain .bigavatar {
 }
 
 #pouetbox_prodcomments .comment.author .content {
-  background: #5C5288;
+  background: #5c5288;
 }
 
 #pouetbox_prodcomments .comment.author .foot {
-  background: #7A76A8;
+  background: #7a76a8;
 }
 
 #pouetbox_prodcomments .comment.author a {
-  color: #D0BBE4;
+  color: #d0bbe4;
 }
 
 #pouetbox_prodcomments .comment.author .bbs_quote blockquote, #pouetbox_prodcomments .comment.author .bbs_code code {
