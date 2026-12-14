@@ -43,15 +43,31 @@ class PouetBoxAwards extends PouetBox
         echo "<table class='boxtable'>\n";
         $lastYear = 0;
         $lastCategory = "";
+        // Each year heading is a tbody of its own, and so is each category:
+        // the odd/even row colors count from the start of it, so every
+        // category starts on the same color
+        $inCategory = false;
         foreach ($this->prods as $row) {
             $year = $row->year;
             if ($lastYear != $year) {
                 $lastYear = $year;
-                printf("<tr><th colspan='3' class='year' id='%d'>%d</th></tr>\n", $lastYear, $lastYear);
+                // A category without a year takes each prod's release year,
+                // so it can go on under the next year: name it there again
+                $lastCategory = "";
+                if ($inCategory) {
+                    echo "</tbody>\n";
+                    $inCategory = false;
+                }
+                printf("<tbody><tr><th colspan='3' class='year' id='%d'>%d</th></tr></tbody>\n", $lastYear, $lastYear);
             }
             $category = $AWARDS_CATEGORIES[$row->categoryID];
             if ($lastCategory != $row->categoryID) {
                 $lastCategory = $row->categoryID;
+                if ($inCategory) {
+                    echo "</tbody>\n";
+                }
+                echo "<tbody>\n";
+                $inCategory = true;
                 printf("<tr id='%s'><th colspan='3' class='category'>%s</th></tr>\n", hashify($category->series . " " . $year . " " . $category->category), $category->series . " - " . $category->category);
             }
             $p = $row->prod;
@@ -74,6 +90,9 @@ class PouetBoxAwards extends PouetBox
             echo $p->RenderPlatformIcons();
             echo "</td>\n";
             echo "</tr>\n";
+        }
+        if ($inCategory) {
+            echo "</tbody>\n";
         }
         echo "</table>\n";
     }

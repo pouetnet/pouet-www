@@ -49,11 +49,16 @@ class PouetBoxOnelinerView extends PouetBox
     {
         global $POSTS_PER_PAGE;
 
-        echo "<ul class='boxlist'>";
+        // One list per day: the odd/even colors count from the start of
+        // it, so every day starts on the same color
         $lastDate = "";
         foreach ($this->oneliner as $c) {
             $day = substr($c->addedDate, 0, 10);
             if ($day != $lastDate) {
+                if ($lastDate !== "") {
+                    echo "</ul>\n";
+                }
+                echo "<ul class='boxlist'>\n";
                 echo "<li class='day'>" . $day . "</li>\n";
                 $lastDate = $day;
             }
@@ -68,7 +73,9 @@ class PouetBoxOnelinerView extends PouetBox
             echo $c->user->PrintLinkedAvatar() . " " . $p;
             echo "</li>\n";
         }
-        echo "</ul>";
+        if ($lastDate !== "") {
+            echo "</ul>\n";
+        }
 
         $this->paginator->RenderNavbar();
         ?>

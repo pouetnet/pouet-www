@@ -237,6 +237,12 @@ class PouetBoxPartyView extends PouetBox
         global $COMPOTYPES;
         foreach ($this->prods as $p) {
             if ($p->party_compo != $lastCompo && !$headerDone) {
+                // One tbody per compo: the odd/even row colors count from
+                // the start of it, so every compo starts on the same color
+                if ($lastCompo !== "*") {
+                    echo "</tbody>\n";
+                }
+                echo "<tbody>\n";
                 echo "<tr class='sortable'>\n";
                 foreach ($headers as $key => $text) {
                     $out = sprintf(
@@ -292,6 +298,9 @@ class PouetBoxPartyView extends PouetBox
             echo "<td>" . progress_bar_solo($pop, $pop . "%") . "</td>\n";
 
             echo "</tr>\n";
+        }
+        if ($lastCompo !== "*") {
+            echo "</tbody>\n";
         }
         echo "</table>\n";
     }
