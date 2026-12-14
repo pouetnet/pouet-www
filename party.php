@@ -185,6 +185,11 @@ class PouetBoxPartyView extends PouetBox
                 break;
             default:
                 {
+                    // The invitation compo first, to follow the invitations
+                    // to this party put on top below: otherwise the prods
+                    // without a compo (NULL sorts first) come in between,
+                    // and the invitation compo shows twice
+                    $s->AddOrder("COALESCE(prodotherparty.party_compo,prods.party_compo) <=> 1 DESC");
                     $s->AddOrder("COALESCE(prodotherparty.party_compo,prods.party_compo)");
                     $s->AddOrder("COALESCE(prodotherparty.party_place,prods.party_place)");
                     $s->AddOrder("prods.name");
