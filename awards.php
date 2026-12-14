@@ -41,15 +41,17 @@ class PouetBoxAwards extends PouetBox
 
         echo "\n\n";
         echo "<table class='boxtable'>\n";
-        $lastYear = 0;
+        $lastYear = false;
         $lastCategory = "";
         // Each year heading is a tbody of its own, and so is each category:
         // the odd/even row colors count from the start of it, so every
         // category starts on the same color
         $inCategory = false;
         foreach ($this->prods as $row) {
-            $year = $row->year;
-            if ($lastYear != $year) {
+            // No year at all for a prod with no release date in a category
+            // without a year: those come last, under "unknown year"
+            $year = (int) $row->year;
+            if ($lastYear !== $year) {
                 $lastYear = $year;
                 // A category without a year takes each prod's release year,
                 // so it can go on under the next year: name it there again
@@ -58,7 +60,11 @@ class PouetBoxAwards extends PouetBox
                     echo "</tbody>\n";
                     $inCategory = false;
                 }
-                printf("<tbody><tr><th colspan='3' class='year' id='%d'>%d</th></tr></tbody>\n", $lastYear, $lastYear);
+                if ($year) {
+                    printf("<tbody><tr><th colspan='3' class='year' id='%d'>%d</th></tr></tbody>\n", $year, $year);
+                } else {
+                    echo "<tbody><tr><th colspan='3' class='year' id='unknown-year'>unknown year</th></tr></tbody>\n";
+                }
             }
             $category = $AWARDS_CATEGORIES[$row->categoryID];
             if ($lastCategory != $row->categoryID) {
@@ -68,7 +74,7 @@ class PouetBoxAwards extends PouetBox
                 }
                 echo "<tbody>\n";
                 $inCategory = true;
-                printf("<tr id='%s'><th colspan='3' class='category'>%s</th></tr>\n", hashify($category->series . " " . $year . " " . $category->category), $category->series . " - " . $category->category);
+                printf("<tr id='%s'><th colspan='3' class='category'>%s</th></tr>\n", hashify($category->series . " " . $row->year . " " . $category->category), $category->series . " - " . $category->category);
             }
             $p = $row->prod;
             if (!$p) {
